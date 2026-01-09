@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบปัญญาประดิษฐ์ - AI Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: var(--glass-border);
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .category-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .cat-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .cat-btn:hover,
+        .cat-btn.active {
+            background: var(--primary);
+            color: var(--bg-color);
+        }
+
+        .question-box {
+            display: none;
+            text-align: left;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .option-btn.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+        }
+
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            color: var(--accent);
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">AI Quiz</div>
+        <ul class="nav-links">
+            <li><a href="index.html">กลับสู่หน้าหลัก</a></li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1>แบบทดสอบความรู้ AI</h1>
+            <p>เลือกหมวดหมู่เพื่อเริ่มทำแบบทดสอบ (หมวดละ 10 ข้อ)</p>
+        </div>
+
+        <div class="category-selector">
+            <button class="cat-btn" onclick="startQuiz('history')">ประวัติ AI</button>
+            <button class="cat-btn" onclick="startQuiz('teaching')">AI เพื่อการสอน</button>
+            <button class="cat-btn" onclick="startQuiz('media')">สื่อและอินโฟกราฟิก</button>
+            <button class="cat-btn" onclick="startQuiz('genai')">Generative AI</button>
+        </div>
+
+        <div id="quiz-area" class="question-box">
+            <div class="progress">ข้อที่ <span id="current-q">1</span> / 10</div>
+            <h3 id="question-text" class="question-text">คำถามจะปรากฏที่นี่</h3>
+            <div id="options-container" class="options">
+                <!-- Options will be generated here -->
+            </div>
+        </div>
+
+        <div id="result-area" class="hide">
+            <h2>สรุปคะแนน</h2>
+            <div class="score-display">คุณได้คะแนน <span id="score">0</span> / 10</div>
+            <button class="cat-btn" style="margin-top: 20px;" onclick="location.reload()">ทำแบบทดสอบใหม่</button>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+
+</html>
